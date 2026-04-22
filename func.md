@@ -7,7 +7,8 @@
 - **构建：** 仓库根目录 Maven，`mvn -q test` / `mvn spring-boot:run`
 - **根包：** `com.ai.spec.login`
 - **JDK / Spring Boot：** 17 / 3.3.6
-- **DB 迁移：** Flyway，`src/main/resources/db/migration/`；默认 `application.yml` 中 **`spring.flyway.enabled=false`**；**`test` profile** 见 `application-test.yml`（`enabled: true`，与 Task 4 Testcontainers 数据源联用）
+- **DB 迁移：** Flyway，`src/main/resources/db/migration/`；默认 **`application.yml`** 启用 Flyway（需本地 MySQL）；**`test` profile** 见 `application-test.yml`。
+- **集成测试基类：** `com.ai.spec.login.support.AbstractContainerIT`（MySQL + Redis Testcontainers + `DynamicPropertySource`）；示例 **`FlywayMigrationIT`**（`@Tag("docker")`，默认 Surefire **排除** `docker` 组）；骨架 **`LoginServiceApplicationTests`** 通过属性排除 JDBC/Redis/Flyway/Mail 自动配置。
 
 ## Controller 层
 
