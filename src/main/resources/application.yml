@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: login-service
+  mvc:
+    throw-exception-if-no-handler-found: true
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+
+server:
+  port: 8080

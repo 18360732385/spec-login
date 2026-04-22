@@ -7,6 +7,7 @@
 - **构建：** 仓库根目录 Maven，`mvn -q test` / `mvn spring-boot:run`
 - **根包：** `com.ai.spec.login`
 - **JDK / Spring Boot：** 17 / 3.3.6
+- **DB 迁移：** Flyway，`src/main/resources/db/migration/`；默认 `application.yml` 中 **`spring.flyway.enabled=false`**；**`test` profile** 见 `application-test.yml`（`enabled: true`，与 Task 4 Testcontainers 数据源联用）
 
 ## Controller 层
 

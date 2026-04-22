@@ -1,0 +1,5 @@
+# `spring.profiles.active=test` 时使用；与 Testcontainers 动态属性（Task 4）组合后执行迁移。
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
