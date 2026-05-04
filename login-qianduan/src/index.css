@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --primary: 222 47% 20%;
+    --primary-foreground: 210 40% 98%;
+    --muted: 210 40% 96%;
+    --border: 214 32% 91%;
+    --radius: 0.75rem;
+  }
+  body {
+    @apply bg-[hsl(var(--muted))] text-[hsl(var(--foreground))] antialiased;
+    margin: 0;
+  }
+  #root {
+    @apply min-h-svh;
+  }
+}
