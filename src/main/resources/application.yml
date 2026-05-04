@@ -26,6 +26,8 @@ server:
 
 app:
   frontend-base-url: http://localhost:5173
+  cors-allowed-origins:
+    - http://localhost:5173
   captcha-ttl-seconds: 180
   activation-token-ttl-hours: 24
   reset-token-ttl-hours: 1

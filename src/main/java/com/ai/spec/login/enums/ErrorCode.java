@@ -37,7 +37,8 @@ public enum ErrorCode {
     PASSWORD_RESET_THROTTLED(31009, "邮件发送过于频繁，请稍后再试", HttpStatus.TOO_MANY_REQUESTS),
     MAIL_SEND_FAILED(31010, "邮件发送失败，请稍后重试", HttpStatus.BAD_REQUEST),
     PASSWORD_POLICY(31011, "密码需8-20位，且包含字母和数字", HttpStatus.BAD_REQUEST),
-    PASSWORD_MISMATCH(31012, "两次输入的密码不一致", HttpStatus.BAD_REQUEST);
+    PASSWORD_MISMATCH(31012, "两次输入的密码不一致", HttpStatus.BAD_REQUEST),
+    PASSWORD_RESET_TOKEN_INVALID(31013, "重置链接无效或已过期", HttpStatus.BAD_REQUEST);
 
     private final int code;
     private final String defaultMessage;

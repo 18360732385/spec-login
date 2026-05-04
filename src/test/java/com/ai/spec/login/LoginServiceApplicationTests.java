@@ -4,9 +4,18 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+
+import com.ai.spec.login.repository.ActivationTokenRepository;
+import com.ai.spec.login.repository.PasswordResetTokenRepository;
+import com.ai.spec.login.repository.UserRepository;
+import com.ai.spec.login.security.JwtService;
 
 import static org.hamcrest.Matchers.aMapWithSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -28,10 +37,29 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@SuppressWarnings("unused")
 class LoginServiceApplicationTests {
+
+    @MockBean
+    private StringRedisTemplate stringRedisTemplate;
+
+    @MockBean
+    private JavaMailSender javaMailSender;
+
+    @MockBean
+    private UserRepository userRepository;
+
+    @MockBean
+    private ActivationTokenRepository activationTokenRepository;
+
+    @MockBean
+    private PasswordResetTokenRepository passwordResetTokenRepository;
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private JwtService jwtService;
 
     @Test
     void healthOk() throws Exception {
@@ -54,7 +82,9 @@ class LoginServiceApplicationTests {
 
     @Test
     void notFoundUsesUnifiedBody() throws Exception {
-        mockMvc.perform(get("/api/v1/not-found-route"))
+        String token = jwtService.issueAccess(1L, 0);
+        mockMvc.perform(get("/api/v1/not-found-route")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value(40001))
                 .andExpect(jsonPath("$.data.path").exists());

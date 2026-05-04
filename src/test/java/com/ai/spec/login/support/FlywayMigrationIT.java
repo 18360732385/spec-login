@@ -12,7 +12,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * 验证 Testcontainers + Flyway 可拉起 schema（默认 Surefire 排除 {@code docker} 组；有 Docker 时：{@code mvn test -Dgroups=docker -Dtest=FlywayMigrationIT}）。
+ * 验证 Testcontainers + Flyway 可拉起 schema（默认 Surefire 排除 {@code docker} 组；有 Docker 时：{@code mvn test -Pdocker-it}）。
  */
 @Tag("docker")
 @Testcontainers

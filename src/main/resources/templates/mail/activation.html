@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <title>激活账户</title>
+</head>
+<body>
+<p>您好，</p>
+<p>请点击下方链接激活账户（24 小时内有效）：</p>
+<p><a th:href="${activationLink}" th:text="${activationLink}">链接</a></p>
+</body>
+</html>
