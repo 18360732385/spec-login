@@ -1,0 +1,19 @@
+{
+  "date": "2026-05-04",
+  "url": "http://localhost:5173",
+  "branch": "cursor/login-register-api",
+  "healthScore": 87,
+  "notes": "Browser QA via Cursor IDE Browser; login POST 400 for unknown user confirms API path (not 502). Dirty working tree: no fix commits.",
+  "issues": [
+    {
+      "id": "QA-GATE-01",
+      "title": "Dirty git tree blocks /qa fix loop",
+      "severity": "medium",
+      "category": "process"
+    }
+  ],
+  "categoryScores": {
+    "console": 90,
+    "functional": 88
+  }
+}
